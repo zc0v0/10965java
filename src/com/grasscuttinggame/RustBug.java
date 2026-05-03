@@ -10,8 +10,8 @@ public class RustBug extends Enemy {
     private double animationTimer;
     private double wiggleIntensity;
     
-    public RustBug(double x, double y, Hand target) {
-        super(x, y, target);
+    public RustBug(double x, double y, Hand target, int wave) {
+        super(x, y, target, wave);
         this.legCount = 6;
         this.legAngles = new double[legCount];
         this.animationTimer = 0;
@@ -20,11 +20,14 @@ public class RustBug extends Enemy {
     
     @Override
     protected void initStats() {
-        this.health = 10;
-        this.maxHealth = 10;
-        this.speed = 1.5;
+        this.baseHealth = 10;
+        this.baseSpeed = 1.5;
+        this.baseScoreValue = 10;
+        this.health = this.baseHealth;
+        this.maxHealth = this.baseHealth;
+        this.speed = this.baseSpeed;
         this.size = 20;
-        this.scoreValue = 10;
+        this.scoreValue = this.baseScoreValue;
         this.trailMaxLength = 8;
     }
     

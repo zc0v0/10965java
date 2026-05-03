@@ -33,14 +33,23 @@ public class UIManager {
     private void drawHUD(Graphics2D g2d) {
         int margin = 20;
         int yOffset = margin;
+        int currentWave = gamePanel.getCurrentWave();
+        
+        String waveText = "第 " + currentWave + " 轮";
+        int waveBoxWidth = Math.max(120, g2d.getFontMetrics(titleFont).stringWidth(waveText) + 30);
         
         g2d.setColor(new Color(0, 0, 0, 150));
-        g2d.fillRoundRect(margin - 10, margin - 10, 200, 100, 10, 10);
+        g2d.fillRoundRect(margin - 10, margin - 10, waveBoxWidth + 80, 120, 10, 10);
+        
+        g2d.setColor(new Color(255, 200, 100));
+        g2d.setFont(titleFont);
+        g2d.drawString(waveText, margin, yOffset);
+        yOffset += 30;
         
         g2d.setColor(new Color(100, 200, 255));
-        g2d.setFont(titleFont);
+        g2d.setFont(infoFont);
         g2d.drawString("机械绞肉风暴", margin, yOffset);
-        yOffset += 30;
+        yOffset += 22;
         
         g2d.setColor(Color.WHITE);
         g2d.setFont(infoFont);
@@ -67,12 +76,13 @@ public class UIManager {
         int barHeight = 25;
         
         int kills = gamePanel.getKills();
-        int killsForUpgrade = 20;
+        int killsForUpgrade = gamePanel.getKillsPerWave();
         int progress = kills % killsForUpgrade;
         int nextUpgrade = killsForUpgrade - progress;
+        int currentWave = gamePanel.getCurrentWave();
         
         g2d.setColor(new Color(0, 0, 0, 150));
-        g2d.fillRoundRect(barX - 10, barY - 10, barWidth + 20, barHeight + 30, 10, 10);
+        g2d.fillRoundRect(barX - 10, barY - 10, barWidth + 20, barHeight + 45, 10, 10);
         
         g2d.setColor(new Color(50, 50, 80));
         g2d.fillRoundRect(barX, barY, barWidth, barHeight, 5, 5);
@@ -91,8 +101,13 @@ public class UIManager {
         int textX = barX + (barWidth - g2d.getFontMetrics().stringWidth(text)) / 2;
         g2d.drawString(text, textX, barY + 18);
         
+        g2d.setColor(new Color(255, 200, 100));
+        String waveInfo = "当前: 第 " + currentWave + " 轮";
+        int waveX = barX + (barWidth - g2d.getFontMetrics().stringWidth(waveInfo)) / 2;
+        g2d.drawString(waveInfo, waveX, barY + barHeight + 18);
+        
         g2d.setColor(new Color(100, 200, 255));
-        g2d.drawString("已进化: " + (kills / killsForUpgrade) + " 次", barX, barY + barHeight + 18);
+        g2d.drawString("已进化: " + (currentWave - 1) + " 次", barX, barY + barHeight + 38);
     }
     
     private void drawUpgradeScreen(Graphics2D g2d) {

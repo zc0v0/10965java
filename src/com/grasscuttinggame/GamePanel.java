@@ -17,6 +17,8 @@ import javax.swing.Timer;
 
 public class GamePanel extends JPanel implements ActionListener {
     private static final int DELAY = 16;
+    private static final int KILLS_PER_WAVE = 20;
+    
     private Timer timer;
     private Random random;
     
@@ -27,11 +29,13 @@ public class GamePanel extends JPanel implements ActionListener {
     
     private int score;
     private int kills;
+    private int currentWave;
     private boolean gameRunning;
     private boolean upgradePhase;
     
     private int spawnTimer;
     private int spawnInterval;
+    private int baseSpawnInterval;
     
     public GamePanel() {
         initPanel();
@@ -55,10 +59,12 @@ public class GamePanel extends JPanel implements ActionListener {
         random = new Random();
         score = 0;
         kills = 0;
+        currentWave = 1;
         gameRunning = true;
         upgradePhase = false;
         spawnTimer = 0;
-        spawnInterval = 60;
+        baseSpawnInterval = 100;
+        spawnInterval = baseSpawnInterval;
         
         hand = new Hand(Main.WIDTH / 2, Main.HEIGHT / 2);
         enemies = new ArrayList<>();
@@ -118,16 +124,32 @@ public class GamePanel extends JPanel implements ActionListener {
         }
         
         if (random.nextDouble() < 0.7) {
-            enemies.add(new RustBug(x, y, hand));
+            enemies.add(new RustBug(x, y, hand, currentWave));
         } else {
-            enemies.add(new MetalFatigue(x, y, hand));
+            enemies.add(new MetalFatigue(x, y, hand, currentWave));
         }
     }
     
     private void adjustSpawnRate() {
-        if (spawnInterval > 15) {
-            spawnInterval -= 0.1;
+        int minSpawnInterval;
+        int maxSpawnInterval;
+        
+        if (currentWave <= 3) {
+            minSpawnInterval = 80;
+            maxSpawnInterval = 120;
+        } else if (currentWave <= 5) {
+            minSpawnInterval = 60;
+            maxSpawnInterval = 100;
+        } else if (currentWave <= 10) {
+            minSpawnInterval = 40;
+            maxSpawnInterval = 80;
+        } else {
+            int extraTens = (currentWave - 10) / 10;
+            minSpawnInterval = Math.max(15, 30 - extraTens * 3);
+            maxSpawnInterval = Math.max(25, 60 - extraTens * 5);
         }
+        
+        spawnInterval = minSpawnInterval + random.nextInt(maxSpawnInterval - minSpawnInterval + 1);
     }
     
     private void updateEnemies() {
@@ -162,7 +184,8 @@ public class GamePanel extends JPanel implements ActionListener {
     }
     
     private void checkUpgradeThreshold() {
-        if (kills % 20 == 0 && kills > 0) {
+        if (kills % KILLS_PER_WAVE == 0 && kills > 0) {
+            currentWave = (kills / KILLS_PER_WAVE) + 1;
             upgradePhase = true;
             upgradeSystem.generateRandomUpgrades();
         }
@@ -223,6 +246,8 @@ public class GamePanel extends JPanel implements ActionListener {
     
     public int getScore() { return score; }
     public int getKills() { return kills; }
+    public int getCurrentWave() { return currentWave; }
+    public int getKillsPerWave() { return KILLS_PER_WAVE; }
     public Hand getHand() { return hand; }
     public UpgradeSystem getUpgradeSystem() { return upgradeSystem; }
     public boolean isUpgradePhase() { return upgradePhase; }

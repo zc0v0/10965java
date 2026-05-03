@@ -11,8 +11,8 @@ public class MetalFatigue extends Enemy {
     private double crackPhase;
     private double[] crackAngles;
     
-    public MetalFatigue(double x, double y, Hand target) {
-        super(x, y, target);
+    public MetalFatigue(double x, double y, Hand target, int wave) {
+        super(x, y, target, wave);
         this.segmentCount = 4;
         this.segmentOffsets = new double[segmentCount];
         this.animationTimer = 0;
@@ -22,11 +22,14 @@ public class MetalFatigue extends Enemy {
     
     @Override
     protected void initStats() {
-        this.health = 25;
-        this.maxHealth = 25;
-        this.speed = 1.0;
+        this.baseHealth = 25;
+        this.baseSpeed = 1.0;
+        this.baseScoreValue = 25;
+        this.health = this.baseHealth;
+        this.maxHealth = this.baseHealth;
+        this.speed = this.baseSpeed;
         this.size = 30;
-        this.scoreValue = 25;
+        this.scoreValue = this.baseScoreValue;
         this.trailMaxLength = 12;
     }
     

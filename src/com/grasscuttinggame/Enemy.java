@@ -9,9 +9,12 @@ public abstract class Enemy {
     protected double x, y;
     protected double health;
     protected double maxHealth;
+    protected double baseHealth;
     protected double speed;
+    protected double baseSpeed;
     protected double size;
     protected int scoreValue;
+    protected int baseScoreValue;
     
     protected boolean dead;
     protected double deathTimer;
@@ -28,10 +31,13 @@ public abstract class Enemy {
     protected double shakeIntensity;
     protected double shakeTimer;
     
-    public Enemy(double x, double y, Hand target) {
+    protected int currentWave;
+    
+    public Enemy(double x, double y, Hand target, int wave) {
         this.x = x;
         this.y = y;
         this.target = target;
+        this.currentWave = wave;
         this.dead = false;
         this.deathTimer = 0;
         this.maxDeathTime = 20;
@@ -46,6 +52,39 @@ public abstract class Enemy {
         this.shakeTimer = 0;
         
         initStats();
+        applyWaveMultiplier();
+    }
+    
+    protected void applyWaveMultiplier() {
+        double healthMultiplier = 1.0;
+        double speedMultiplier = 1.0;
+        double scoreMultiplier = 1.0;
+        
+        if (currentWave <= 3) {
+            healthMultiplier = 0.6;
+            speedMultiplier = 0.8;
+            scoreMultiplier = 0.5;
+        } else if (currentWave <= 5) {
+            healthMultiplier = 0.8;
+            speedMultiplier = 0.9;
+            scoreMultiplier = 0.7;
+        } else if (currentWave <= 10) {
+            healthMultiplier = 1.0;
+            speedMultiplier = 1.0;
+            scoreMultiplier = 1.0;
+        } else {
+            int extraWaves = currentWave - 10;
+            int extraTens = extraWaves / 10;
+            healthMultiplier = 1.0 + extraTens * 0.2;
+            speedMultiplier = 1.0 + extraTens * 0.1;
+            scoreMultiplier = 1.0 + extraTens * 0.3;
+        }
+        
+        this.maxHealth = this.baseHealth * healthMultiplier;
+        this.health = this.maxHealth;
+        this.speed = this.baseSpeed * speedMultiplier;
+        this.scoreValue = (int)(this.baseScoreValue * scoreMultiplier);
+        this.scoreValue = Math.max(1, this.scoreValue);
     }
     
     protected abstract void initStats();
