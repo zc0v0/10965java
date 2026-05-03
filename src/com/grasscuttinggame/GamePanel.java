@@ -175,6 +175,13 @@ public class GamePanel extends JPanel implements ActionListener {
     }
     
     public void selectUpgrade(int index) {
+        List<Upgrade> options = upgradeSystem.getCurrentOptions();
+        
+        if (options.isEmpty() || index < 0) {
+            upgradePhase = false;
+            return;
+        }
+        
         if (upgradeSystem.selectUpgrade(index)) {
             List<Upgrade> upgrades = upgradeSystem.getPurchasedUpgrades();
             if (!upgrades.isEmpty()) {

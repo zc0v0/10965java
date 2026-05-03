@@ -15,8 +15,8 @@ public class UIManager {
     
     public UIManager(GamePanel gamePanel) {
         this.gamePanel = gamePanel;
-        titleFont = new Font("Consolas", Font.BOLD, 24);
-        infoFont = new Font("Consolas", Font.PLAIN, 16);
+        titleFont = new Font("Microsoft YaHei", Font.BOLD, 24);
+        infoFont = new Font("Microsoft YaHei", Font.PLAIN, 16);
         upgradeFont = new Font("Microsoft YaHei", Font.PLAIN, 14);
     }
     

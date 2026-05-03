@@ -40,7 +40,7 @@ public class Finger {
         this.baseX = baseX;
         this.baseY = baseY;
         this.index = index;
-        this.length = 120;
+        this.length = 80;
         this.angularVelocity = 0;
         this.angleOffset = index * (Math.PI * 2 / 5);
         this.angle = angleOffset;
@@ -50,7 +50,7 @@ public class Finger {
         this.isAttacking = false;
         this.isRetracting = false;
         this.attackSpeed = 8;
-        this.attackRange = 150;
+        this.attackRange = 100;
         
         this.trail = new ArrayList<>();
         this.trailAngles = new ArrayList<>();

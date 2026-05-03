@@ -42,7 +42,7 @@ public class Hand {
     }
     
     private void initFingers() {
-        double baseRadius = 30;
+        double baseRadius = 20;
         for (int i = 0; i < fingerCount; i++) {
             double angle = i * (Math.PI * 2 / fingerCount);
             double baseX = centerX + Math.cos(angle) * baseRadius;
@@ -59,7 +59,7 @@ public class Hand {
         
         rotationAngle += rotationSpeed * (1 + upgradeLevel * 0.1);
         
-        double baseRadius = 30;
+        double baseRadius = 20;
         for (int i = 0; i < fingerCount; i++) {
             double angle = rotationAngle + i * (Math.PI * 2 / fingerCount);
             double baseX = centerX + Math.cos(angle) * baseRadius;

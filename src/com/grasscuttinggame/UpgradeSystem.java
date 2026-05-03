@@ -9,12 +9,14 @@ public class UpgradeSystem {
     private List<Upgrade> currentOptions;
     private List<Upgrade> purchasedUpgrades;
     private Random random;
+    private int infiniteUpgradeCounter;
     
     public UpgradeSystem() {
         availableUpgrades = new ArrayList<>();
         currentOptions = new ArrayList<>();
         purchasedUpgrades = new ArrayList<>();
         random = new Random();
+        infiniteUpgradeCounter = 0;
         
         initAvailableUpgrades();
     }
@@ -36,6 +38,17 @@ public class UpgradeSystem {
         availableUpgrades.add(new RangeExtenderAdvanced());
     }
     
+    private List<Upgrade> getInfiniteUpgrades() {
+        List<Upgrade> infinite = new ArrayList<>();
+        infiniteUpgradeCounter++;
+        infinite.add(new InfiniteSpeedBoost(infiniteUpgradeCounter));
+        infinite.add(new InfiniteDamageBoost(infiniteUpgradeCounter + 1));
+        infinite.add(new InfiniteRangeBoost(infiniteUpgradeCounter + 2));
+        infinite.add(new InfiniteFingerLength(infiniteUpgradeCounter + 3));
+        infinite.add(new InfiniteRotation(infiniteUpgradeCounter + 4));
+        return infinite;
+    }
+    
     public void generateRandomUpgrades() {
         currentOptions.clear();
         
@@ -47,6 +60,16 @@ public class UpgradeSystem {
         }
         
         if (available.isEmpty()) {
+            List<Upgrade> infiniteOptions = getInfiniteUpgrades();
+            int optionsCount = Math.min(3, infiniteOptions.size());
+            
+            for (int i = 0; i < optionsCount; i++) {
+                if (infiniteOptions.isEmpty()) break;
+                
+                int index = random.nextInt(infiniteOptions.size());
+                currentOptions.add(infiniteOptions.get(index));
+                infiniteOptions.remove(index);
+            }
             return;
         }
         

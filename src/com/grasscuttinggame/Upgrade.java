@@ -379,3 +379,163 @@ class RangeExtenderAdvanced implements Upgrade {
         return 2;
     }
 }
+
+class InfiniteSpeedBoost implements Upgrade {
+    private static double totalBoost = 1.0;
+    private int instanceId;
+    
+    public InfiniteSpeedBoost(int id) {
+        this.instanceId = id;
+    }
+    
+    @Override
+    public String getName() {
+        return "⚡ 极速本能强化";
+    }
+    
+    @Override
+    public String getDescription() {
+        return "攻击速度永久+15%（可无限叠加）";
+    }
+    
+    @Override
+    public void apply(Hand hand, GamePanel gamePanel) {
+        totalBoost *= 1.15;
+        for (Finger finger : hand.getFingers()) {
+            double currentSpeed = finger.getAttackSpeed();
+            finger.setAttackSpeed(currentSpeed * 1.15);
+            double currentCooldown = finger.getAttackCooldown();
+            finger.setAttackCooldown(currentCooldown / 1.15);
+        }
+        hand.addUpgradeLevel(0.5);
+    }
+    
+    @Override
+    public int getTier() {
+        return 3;
+    }
+}
+
+class InfiniteDamageBoost implements Upgrade {
+    private int instanceId;
+    
+    public InfiniteDamageBoost(int id) {
+        this.instanceId = id;
+    }
+    
+    @Override
+    public String getName() {
+        return "💥 毁灭力增幅";
+    }
+    
+    @Override
+    public String getDescription() {
+        return "所有伤害永久+20%（可无限叠加）";
+    }
+    
+    @Override
+    public void apply(Hand hand, GamePanel gamePanel) {
+        for (Finger finger : hand.getFingers()) {
+            finger.setDamage(finger.getAttackCooldown() < 30 ? 10 * 2 : 10 * 1.2);
+        }
+        hand.setCrushForce(hand.getFingers()[0].getAttackCooldown() < 30 ? 2 * 1.2 : 1.2);
+        hand.addUpgradeLevel(0.5);
+    }
+    
+    @Override
+    public int getTier() {
+        return 3;
+    }
+}
+
+class InfiniteRangeBoost implements Upgrade {
+    private static double totalRangeBoost = 1.0;
+    private int instanceId;
+    
+    public InfiniteRangeBoost(int id) {
+        this.instanceId = id;
+    }
+    
+    @Override
+    public String getName() {
+        return "🎯 领域扩张";
+    }
+    
+    @Override
+    public String getDescription() {
+        return "攻击范围永久+10%（可无限叠加）";
+    }
+    
+    @Override
+    public void apply(Hand hand, GamePanel gamePanel) {
+        totalRangeBoost *= 1.1;
+        for (Finger finger : hand.getFingers()) {
+            finger.setAttackRange(finger.getAttackRange() * 1.1);
+        }
+        hand.setFingerLength(hand.getFingers()[0].getLength() * 1.05);
+        hand.addUpgradeLevel(0.5);
+    }
+    
+    @Override
+    public int getTier() {
+        return 3;
+    }
+}
+
+class InfiniteFingerLength implements Upgrade {
+    private int instanceId;
+    
+    public InfiniteFingerLength(int id) {
+        this.instanceId = id;
+    }
+    
+    @Override
+    public String getName() {
+        return "🪢 无限延伸腱索";
+    }
+    
+    @Override
+    public String getDescription() {
+        return "手指长度永久+15%（可无限叠加）";
+    }
+    
+    @Override
+    public void apply(Hand hand, GamePanel gamePanel) {
+        hand.setFingerLength(hand.getFingers()[0].getLength() * 1.15);
+        hand.addUpgradeLevel(0.8);
+    }
+    
+    @Override
+    public int getTier() {
+        return 3;
+    }
+}
+
+class InfiniteRotation implements Upgrade {
+    private int instanceId;
+    
+    public InfiniteRotation(int id) {
+        this.instanceId = id;
+    }
+    
+    @Override
+    public String getName() {
+        return "🌀 狂暴旋转";
+    }
+    
+    @Override
+    public String getDescription() {
+        return "旋转速度永久+30%，更鬼畜！（可无限叠加）";
+    }
+    
+    @Override
+    public void apply(Hand hand, GamePanel gamePanel) {
+        hand.setRotationSpeed(hand.getFingers()[0].getAttackCooldown() < 30 ? 0.1 * 1.3 : 0.02 * 1.3);
+        hand.addUpgradeLevel(0.6);
+    }
+    
+    @Override
+    public int getTier() {
+        return 3;
+    }
+}
